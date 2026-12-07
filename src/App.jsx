@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useState } from 'react';
 import Header from './components/Header';
 import Banner from './components/Banner';
 import MovieList from './components/MovieList';
@@ -10,21 +10,13 @@ function App() {
   const [movies, setMovies] = useState(moviesData);
   const [tickets, setTickets] = useState([]);
 
-  const ticketCount = tickets.reduce(
-    (sum, ticket) => sum + ticket.quantity,
-    0
-  );
-
-  const total = useMemo(
-    () => tickets.reduce((sum, ticket) => sum + ticket.total, 0),
-    [tickets]
-  );
+  const ticketCount = tickets.reduce((sum, ticket) => sum + ticket.quantity, 0);
+  const total = tickets.reduce((sum, ticket) => sum + ticket.total, 0);
 
   const buyTicket = (movie) => {
     if (movie.availableTickets === 0) return;
 
-    setMovies((currentMovies) =>
-      currentMovies.map((item) =>
+    setMovies(movies.map((item) =>
         item.id === movie.id
           ? {
               ...item,
@@ -35,13 +27,10 @@ function App() {
       )
     );
 
-    setTickets((currentTickets) => {
-      const existedTicket = currentTickets.find(
-        (ticket) => ticket.id === movie.id
-      );
+    const existedTicket = tickets.find((ticket) => ticket.id === movie.id);
 
-      if (existedTicket) {
-        return currentTickets.map((ticket) =>
+    if (existedTicket) {
+      setTickets(tickets.map((ticket) =>
           ticket.id === movie.id
             ? {
                 ...ticket,
@@ -49,20 +38,19 @@ function App() {
                 total: ticket.total + movie.price,
               }
             : ticket
-        );
-      }
-
-      return [
-        ...currentTickets,
+      ));
+    } else {
+      setTickets([
+        ...tickets,
         {
           id: movie.id,
-          title: movie.title,
+          title: movie.name,
           price: movie.price,
           quantity: 1,
           total: movie.price,
         },
-      ];
-    });
+      ]);
+    }
   };
 
   return (

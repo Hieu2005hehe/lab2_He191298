@@ -1,4 +1,24 @@
-import { Badge, Button, Card } from 'react-bootstrap';
-import { FaClock, FaTicketAlt } from 'react-icons/fa';
+import { Button, Card } from 'react-bootstrap';
 import banner2 from '../data/banner2.jpg';
-export default function MovieCard({ movie, onBuyTicket }) { const soldOut = movie.availableTickets === 0; return <Card className="movie-card h-100"><div className="poster-wrap"><Card.Img variant="top" src={banner2} alt={movie.title} /><Badge bg={soldOut ? 'danger' : 'success'} className="status">{soldOut ? 'OUT OF STOCK' : 'AVAILABLE'}</Badge></div><Card.Body className="d-flex flex-column"><div className="movie-meta"><span>{movie.genre}</span><span><FaClock /> {movie.duration}</span></div><Card.Title>{movie.title}</Card.Title><div className="stock-line"><span>{movie.availableTickets} tickets left</span><span>{movie.soldTickets} sold</span></div><div className="mt-auto d-flex align-items-center justify-content-between"><strong>${movie.price.toFixed(2)}</strong><Button disabled={soldOut} onClick={() => onBuyTicket(movie)}>{soldOut ? 'Sold out' : <><FaTicketAlt /> Buy ticket</>}</Button></div></Card.Body></Card>; }
+
+export default function MovieCard({ movie, onBuyTicket }) {
+  const soldOut = movie.availableTickets === 0;
+
+  return (
+    <Card className="movie-card h-100">
+      <Card.Img variant="top" src={banner2} alt={movie.name} />
+      <Card.Body>
+        <Card.Title>{movie.name}</Card.Title>
+        <p>Genre: {movie.genre}</p>
+        <p>Duration: {movie.duration} minutes</p>
+        <p>Price: {movie.price.toLocaleString('vi-VN')} VND</p>
+        <p>Available tickets: {movie.availableTickets}</p>
+        <p>Sold tickets: {movie.soldTickets}</p>
+        <p>Status: {soldOut ? 'OUT OF STOCK' : movie.status}</p>
+        <Button disabled={soldOut} onClick={() => onBuyTicket(movie)}>
+          {soldOut ? 'Sold out' : 'Buy ticket'}
+        </Button>
+      </Card.Body>
+    </Card>
+  );
+}
